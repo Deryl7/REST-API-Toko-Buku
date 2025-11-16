@@ -1,0 +1,157 @@
+{
+    "info": {
+        "name": "Bookstore API",
+        "description": "REST API untuk mengelola koleksi buku toko buku",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "item": [
+        {
+            "name": "GET - Semua Buku",
+            "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                    "raw": "http://localhost:3000/books",
+                    "protocol": "http",
+                    "host": ["localhost"],
+                    "port": "3000",
+                    "path": ["books"]
+                }
+            }
+        },
+        {
+            "name": "GET - Buku by ID (Success)",
+            "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                    "raw": "http://localhost:3000/books/1",
+                    "protocol": "http",
+                    "host": ["localhost"],
+                    "port": "3000",
+                    "path": ["books", "1"]
+                }
+            }
+        },
+        {
+            "name": "GET - Buku by ID (Not Found)",
+            "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                    "raw": "http://localhost:3000/books/999",
+                    "protocol": "http",
+                    "host": ["localhost"],
+                    "port": "3000",
+                    "path": ["books", "999"]
+                }
+            }
+        },
+        {
+            "name": "POST - Tambah Buku (Success)",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"title\": \"Atomic Habits\",\n    \"author\": \"James Clear\",\n    \"year\": 2018,\n    \"isbn\": \"978-0735211292\"\n}"
+                },
+                "url": {
+                    "raw": "http://localhost:3000/books",
+                    "protocol": "http",
+                    "host": ["localhost"],
+                    "port": "3000",
+                    "path": ["books"]
+                }
+            }
+        },
+        {
+            "name": "POST - Tambah Buku (Validation Error - Missing Title)",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"author\": \"James Clear\",\n    \"year\": 2018\n}"
+                },
+                "url": {
+                    "raw": "http://localhost:3000/books",
+                    "protocol": "http",
+                    "host": ["localhost"],
+                    "port": "3000",
+                    "path": ["books"]
+                }
+            }
+        },
+        {
+            "name": "POST - Tambah Buku (Validation Error - Empty Title)",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"title\": \"\",\n    \"author\": \"James Clear\"\n}"
+                },
+                "url": {
+                    "raw": "http://localhost:3000/books",
+                    "protocol": "http",
+                    "host": ["localhost"],
+                    "port": "3000",
+                    "path": ["books"]
+                }
+            }
+        },
+        {
+            "name": "PUT - Update Buku",
+            "request": {
+                "method": "PUT",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"title\": \"Laskar Pelangi (Edisi Revisi)\",\n    \"year\": 2008\n}"
+                },
+                "url": {
+                    "raw": "http://localhost:3000/books/1",
+                    "protocol": "http",
+                    "host": ["localhost"],
+                    "port": "3000",
+                    "path": ["books", "1"]
+                }
+            }
+        },
+        {
+            "name": "DELETE - Hapus Buku",
+            "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                    "raw": "http://localhost:3000/books/3",
+                    "protocol": "http",
+                    "host": ["localhost"],
+                    "port": "3000",
+                    "path": ["books", "3"]
+                }
+            }
+        }
+    ]
+}
